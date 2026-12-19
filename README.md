@@ -1,6 +1,33 @@
-# Modeling ICO Success: A Machine Learning Approach
-Crowdfunding involves multiple individuals contributing funds to support a company or project, typically facilitated online through a designated website or governing body. Companies often promote their initiatives through various channels to achieve their fundraising goals. A distinctive form of crowdfunding, the Initial Coin Offering (ICO), allows companies to raise funds by offering new digital coins or tokens to investors in exchange for cryptocurrencies like Ethereum or Bitcoin. These ICOs are based on distributed ledger technology and enable the issued coins to be traded on cryptocurrency exchanges or within the enterprise's ecosystem (Agrawal, Catalini, & Goldfarb, 2015; Fisch, 2019).
+# Predicting ICO Success with Machine Learning
 
-This emerging crowdfunding method is largely unregulated (Cronqvist, Siegel, & Yu, 2015) and often attracts speculative investors seeking potential returns from the success of the proposed venture. ICOs are predominantly utilized by early-stage firms or projects that are yet to develop a service, platform, or product (Huang, Vismara, & Wei). The primary objective is to successfully raise funds for the business or platform underpinning the ICO.  
+Classification project that predicts whether an Initial Coin Offering (ICO) will reach its fundraising goal. Completed as assessed coursework for *Machine Learning in Practice* (MSc, Leeds University Business School).
 
-This study uses machine learning models to predict whether a project or company can secure funds through an ICO. Data from over 2,000 projects from diverse firms and teams will be used to analyze the factors contributing to ICO success. The provided dataset includes various ICO initiatives and their outcomes, with a binary target variable ("Yes" or "No"), indicating that this is a classification problem. Four classification models will be trained and tested, and the model with the best performance on unseen data will be identified.
+## Business question
+ICOs are largely unregulated and speculative. Can project data help an investor tell which offerings are likely to succeed?
+
+## Data
+- More than 2,000 ICO projects, with a binary target (success: Yes or No).
+- Imbalanced: about 67% of projects are labelled "No". Over 80% of records use the Ethereum platform.
+- Cleaning steps: dropped the ID column, fixed inconsistent spellings, removed redundant date columns, handled missing values. Profiling used `ydata_profiling`.
+
+## Method
+1. Exploratory analysis and correlation checks.
+2. Five classifiers compared: K-nearest neighbours, Support Vector Machine, Decision Tree, Random Forest, AdaBoost.
+3. Stratified k-fold cross-validation, because plain k-fold is unreliable on imbalanced data.
+4. Hyperparameter tuning, then evaluation on unseen data using accuracy, precision, recall, F1 and AUC.
+
+## Key results (tuned models, unseen data)
+| Goal | Best model | Evidence |
+|---|---|---|
+| Miss fewer successful projects | Support Vector Machine | Highest recall (66.53%), AUC 0.71 |
+| Avoid backing failures | AdaBoost | Highest precision (63.33%), recall 40.25% |
+| Balance both errors | Random Forest | Highest F1 (57.79%), AUC 0.70 |
+
+**Takeaway:** the right model depends on the cost of each error. Random Forest gives the best balance. The dataset misses factors such as idea quality and market acceptance, which limits accuracy.
+
+## Repository contents
+- `201538996.pdf`: full written report.
+- [Add the notebook or code here, for example `ico_model.ipynb`.]
+
+## Tools
+Python, pandas, scikit-learn, ydata_profiling.
