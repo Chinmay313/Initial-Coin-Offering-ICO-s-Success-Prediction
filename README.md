@@ -27,7 +27,6 @@ ICOs are largely unregulated and speculative. Can project data help an investor 
 
 ## Repository contents
 - `201538996.pdf`: full written report.
-- [Add the notebook or code here, for example `ico_model.ipynb`.]
 
 ## Tools
 Python, pandas, scikit-learn, ydata_profiling.
